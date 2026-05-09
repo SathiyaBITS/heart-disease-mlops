@@ -12,6 +12,7 @@ from typing import Literal
 import numpy as np
 import pandas as pd
 from fastapi import FastAPI, HTTPException
+from prometheus_fastapi_instrumentator import Instrumentator
 from pydantic import BaseModel, Field
 
 # ---------- Logging ----------
@@ -24,6 +25,9 @@ app = FastAPI(
     description="Predicts the likelihood of heart disease based on patient data.",
     version="1.0.0",
 )
+
+# Expose Prometheus metrics at /metrics
+Instrumentator().instrument(app).expose(app)
 
 # ---------- Load Model on Startup ----------
 MODEL_PATH = os.getenv("MODEL_PATH", "models/model.pkl")

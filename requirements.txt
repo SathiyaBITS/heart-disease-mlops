@@ -17,3 +17,4 @@ notebook==7.0.6
 ipykernel==6.28.0
 flake8==7.0.0
 requests==2.31.0
+prometheus-fastapi-instrumentator==7.0.0
